@@ -1,7 +1,7 @@
-import { Button as ButtonPrimitive } from "@base-ui/react/button"
+import { mergeProps } from "@base-ui/react/merge-props"
+import { useRender } from "@base-ui/react/use-render"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
-import { isValidElement, cloneElement } from "react"
 import type { ReactElement } from "react"
 
 const buttonVariants = cva(
@@ -41,7 +41,7 @@ const buttonVariants = cva(
   }
 )
 
-interface ButtonProps extends ButtonPrimitive.Props, VariantProps<typeof buttonVariants> {
+interface ButtonProps extends useRender.ComponentProps<"button">, VariantProps<typeof buttonVariants> {
   asChild?: boolean;
 }
 
@@ -50,28 +50,30 @@ function Button({
   variant = "default",
   size = "default",
   asChild = false,
+  render,
   children,
   ...props
 }: ButtonProps) {
   const classNameStr = cn(buttonVariants({ variant, size, className }))
 
-  if (asChild && isValidElement(children)) {
-    const child = children as ReactElement<any>
-    return cloneElement(child, {
-      className: cn(child.props.className, classNameStr),
-      ...props,
-    } as any)
-  }
+  // If asChild is true, use children as the render element
+  const renderElement = asChild ? (children as ReactElement) : render
 
-  return (
-    <ButtonPrimitive
-      data-slot="button"
-      className={classNameStr}
-      {...props}
-    >
-      {children}
-    </ButtonPrimitive>
-  )
+  return useRender({
+    defaultTagName: "button",
+    props: mergeProps<"button">(
+      {
+        className: classNameStr,
+      },
+      props
+    ),
+    render: renderElement,
+    state: {
+      slot: "button",
+      variant,
+      size,
+    },
+  })
 }
 
 export { Button, buttonVariants }
