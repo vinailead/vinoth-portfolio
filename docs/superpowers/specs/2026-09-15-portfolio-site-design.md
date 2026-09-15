@@ -2,7 +2,8 @@
 
 ## Purpose
 
-Replace pointing hiring managers (Director/Sr Manager, AI roles) at the Firstbloc
+Replace pointing hiring managers (Senior Manager, Analytics / Senior Manager,
+AI Strategy / CX Automation / Platform Strategy roles) at the Firstbloc
 brand site with a personal portfolio under Vinoth's own name. Must read as both
 a senior AI/analytics leader (quantified impact, e.g. $27M/Verizon-scale work,
 13 yrs experience) and an active builder (7 shipped/in-flight AI projects during
@@ -54,7 +55,8 @@ Sources verified during design: MUI v7 native M3 support
 
 ### Sections
 
-1. **Hero** — name, target positioning (Director/Sr Manager, AI), one-line
+1. **Hero** — name, target positioning (Senior Manager, Analytics / Senior
+   Manager, AI Strategy / CX Automation / Platform Strategy), one-line
    thesis balancing leadership + builder identity (per user: "both, roughly
    balanced").
 2. **Experience/Impact** — quantified leadership track record, kept visually
