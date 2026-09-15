@@ -51,13 +51,12 @@ function Button({
   size = "default",
   asChild = false,
   render,
-  children,
   ...props
 }: ButtonProps) {
   const classNameStr = cn(buttonVariants({ variant, size, className }))
 
   // If asChild is true, use children as the render element
-  const renderElement = asChild ? (children as ReactElement) : render
+  const renderElement = asChild ? (props.children as ReactElement) : render
 
   return useRender({
     defaultTagName: "button",
