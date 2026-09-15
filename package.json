@@ -6,7 +6,7 @@
     "dev": "tsx scripts/generate-theme.ts && next dev",
     "build": "tsx scripts/generate-theme.ts && next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "test": "vitest run"
   },
   "dependencies": {
