@@ -159,7 +159,7 @@ git commit -m "Scaffold Next.js app with Tailwind and Vitest test infrastructure
 **Files:**
 - Create: `lib/theme.ts`
 - Test: `lib/theme.test.ts`
-- Create: `scripts/generate-theme.mjs`
+- Create: `scripts/generate-theme.ts`
 - Modify: `app/globals.css`
 - Modify: `.gitignore` (add `app/theme.generated.css`)
 
