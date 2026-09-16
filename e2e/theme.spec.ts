@@ -201,11 +201,15 @@ test.describe("Material 3 / shadcn token integration", () => {
       ["--destructive", "--md-sys-color-error"],
       ["--border", "--md-sys-color-outline-variant"],
       ["--input", "--md-sys-color-outline"],
+      ["--ring", "--md-sys-color-primary"],
     ];
 
     for (const [shadcnVar, mdVar] of pairs) {
       const shadcnValue = await readRootVar(page, shadcnVar);
       const mdValue = await readRootVar(page, mdVar);
+      // Guards against a vacuous pass: if the M3 layer failed to load,
+      // both sides would be "" and toBe() below would still succeed.
+      expect(mdValue, `${mdVar} should be a real, non-empty value`).not.toBe("");
       expect(shadcnValue, `${shadcnVar} should track ${mdVar}`).toBe(mdValue);
     }
   });
