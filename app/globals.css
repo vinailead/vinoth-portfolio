@@ -3,8 +3,6 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
-
 body {
   background-color: var(--color-background);
   color: var(--color-on-background);
@@ -68,25 +66,53 @@ html {
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/*
+ * shadcn's own generated :root block, with every color property it shares
+ * with the M3 system repointed at the matching --md-sys-color-* token
+ * (rather than left at shadcn's literal oklch default) so M3 is the single
+ * source of truth for every shadcn-namespaced variable and each one gets
+ * the same theme-awareness (prefers-color-scheme / [data-theme]) the M3
+ * system already has. This also restores shadcn's X / X-foreground pairing
+ * (e.g. --primary and --primary-foreground now always come from the same
+ * M3 scheme, so they can never diverge into an unreadable pair again).
+ * shadcn's own "@theme inline" block above already does
+ * `--color-primary: var(--primary)` etc. for every name below, so
+ * repointing the raw variable here is sufficient — no separate @theme
+ * override is needed for these.
+ *
+ * These MUST be merged into this single block rather than declared in a
+ * second :root placed after this one: Tailwind's build step auto-generates
+ * an `@supports (color: lab(...))` fallback duplicate of any rule that
+ * contains a literal wide-gamut color (oklch(), here), reproducing that
+ * rule's declarations in lab() form. If a duplicate --primary etc. still
+ * existed as an oklch() literal anywhere in this file, that generated
+ * fallback block would land after a separately-declared override block and
+ * silently win the cascade in any browser that supports lab() colors
+ * (i.e. every evergreen browser) — reintroducing this exact bug. Values
+ * assigned via var() (as below) have no literal color for that transform to
+ * duplicate, so this risk only applies to the still-literal, non-M3
+ * properties left below (--chart-*, --sidebar-*, --radius) — none of which
+ * this app currently overrides per color scheme.
+ */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --background: var(--md-sys-color-background);
+  --foreground: var(--md-sys-color-on-background);
+  --card: var(--md-sys-color-surface);
+  --card-foreground: var(--md-sys-color-on-surface);
+  --popover: var(--md-sys-color-surface);
+  --popover-foreground: var(--md-sys-color-on-surface);
+  --primary: var(--md-sys-color-primary);
+  --primary-foreground: var(--md-sys-color-on-primary);
+  --secondary: var(--md-sys-color-secondary-container);
+  --secondary-foreground: var(--md-sys-color-on-secondary-container);
+  --muted: var(--md-sys-color-surface-variant);
+  --muted-foreground: var(--md-sys-color-on-surface-variant);
+  --accent: var(--md-sys-color-tertiary-container);
+  --accent-foreground: var(--md-sys-color-on-tertiary-container);
+  --destructive: var(--md-sys-color-error);
+  --border: var(--md-sys-color-outline-variant);
+  --input: var(--md-sys-color-outline);
+  --ring: var(--md-sys-color-primary);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -103,72 +129,35 @@ html {
   --sidebar-ring: oklch(0.708 0 0);
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-}
-
 /*
- * M3 theme mapping — deliberately placed AFTER shadcn's own generated
- * :root/.dark variable blocks above, so these declarations win the cascade
- * for every custom property both systems define (color-primary,
- * color-secondary, color-background, font-sans). Earlier placement caused
- * shadcn's generic light/dark defaults to silently override the seed-derived
- * M3 tokens for those specific names, while non-colliding names (surface,
- * on-surface, etc.) worked correctly — only visible via real browser
- * verification, not static code review, since each task's own diff looked
- * correct in isolation.
+ * M3-only roles that have no shadcn-namespaced equivalent above, so they're
+ * declared directly as Tailwind theme tokens (--color-surface etc.) rather
+ * than through a raw shadcn variable. --font-sans must stay here too: it is
+ * NOT redundant like the color tokens were — shadcn's "@theme inline" block
+ * only does `--font-sans: var(--font-sans)`, a pass-through to a raw
+ * `--font-sans` custom property that nothing else in this file defines, so
+ * without this line the font-sans utility (and `--font-heading`, which
+ * itself points at `--font-sans`) would resolve to nothing and silently
+ * fall back to the browser default font.
  */
 @theme {
-  --color-primary: var(--md-sys-color-primary);
-  --color-on-primary: var(--md-sys-color-on-primary);
-  --color-primary-container: var(--md-sys-color-primary-container);
-  --color-on-primary-container: var(--md-sys-color-on-primary-container);
-  --color-secondary: var(--md-sys-color-secondary);
-  --color-on-secondary: var(--md-sys-color-on-secondary);
-  --color-secondary-container: var(--md-sys-color-secondary-container);
-  --color-on-secondary-container: var(--md-sys-color-on-secondary-container);
-  --color-tertiary: var(--md-sys-color-tertiary);
-  --color-on-tertiary: var(--md-sys-color-on-tertiary);
-  --color-error: var(--md-sys-color-error);
-  --color-on-error: var(--md-sys-color-on-error);
-  --color-background: var(--md-sys-color-background);
-  --color-on-background: var(--md-sys-color-on-background);
   --color-surface: var(--md-sys-color-surface);
   --color-on-surface: var(--md-sys-color-on-surface);
   --color-surface-variant: var(--md-sys-color-surface-variant);
   --color-on-surface-variant: var(--md-sys-color-on-surface-variant);
   --color-outline: var(--md-sys-color-outline);
   --color-outline-variant: var(--md-sys-color-outline-variant);
+  --color-primary-container: var(--md-sys-color-primary-container);
+  --color-on-primary-container: var(--md-sys-color-on-primary-container);
+  --color-secondary-container: var(--md-sys-color-secondary-container);
+  --color-on-secondary-container: var(--md-sys-color-on-secondary-container);
+  --color-tertiary: var(--md-sys-color-tertiary);
+  --color-on-tertiary: var(--md-sys-color-on-tertiary);
+  --color-on-primary: var(--md-sys-color-on-primary);
+  --color-on-secondary: var(--md-sys-color-on-secondary);
+  --color-error: var(--md-sys-color-error);
+  --color-on-error: var(--md-sys-color-on-error);
+  --color-on-background: var(--md-sys-color-on-background);
 
   --font-sans: var(--font-manrope);
   --font-mono: var(--font-plex-mono);
