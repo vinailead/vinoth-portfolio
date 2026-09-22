@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { ProjectCard } from "@/components/ProjectCard";
+import { SectionHeading } from "@/components/SectionHeading";
 import { filterProjectsByStatus } from "@/lib/projects";
 import { PROJECTS } from "@/data/projects";
 import type { ProjectStatus } from "@/data/projects";
@@ -14,8 +15,8 @@ export function ProjectsSection() {
   const visible = filterProjectsByStatus(PROJECTS, status);
 
   return (
-    <section id="projects" className="mx-auto max-w-5xl px-4 py-16">
-      <h2 className="mb-6 text-2xl font-semibold text-on-background">Projects</h2>
+    <section id="projects" className="mx-auto max-w-5xl px-4 py-12">
+      <SectionHeading icon="account_tree">Projects</SectionHeading>
       <Tabs value={status} onValueChange={(value) => setStatus(value as ProjectStatus | "All")}>
         <TabsList>
           {TABS.map((tab) => (

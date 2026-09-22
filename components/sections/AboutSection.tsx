@@ -1,11 +1,12 @@
-import { Timeline } from "@/components/Timeline";
-import { TIMELINE } from "@/data/timeline";
+"use client";
+
+import { SectionHeading } from "@/components/SectionHeading";
 
 export function AboutSection() {
   return (
-    <section id="about" className="mx-auto max-w-5xl px-4 py-16">
-      <h2 className="mb-6 text-2xl font-semibold text-on-background">About</h2>
-      <p className="mb-12 max-w-2xl text-base text-on-surface-variant">
+    <section id="about" className="mx-auto max-w-5xl px-4 py-12">
+      <SectionHeading icon="person">About</SectionHeading>
+      <p className="max-w-2xl text-base text-muted-foreground">
         I&apos;m an AI and analytics leader based in Chennai, India, with 13 years
         spent turning messy operational data into AI systems that measurably
         move a P&amp;L. At Verizon, I owned AI platform strategy for customer
@@ -18,7 +19,6 @@ export function AboutSection() {
         Automation, or Platform Strategy — somewhere that wants both the
         strategy and the hands that build it.
       </p>
-      <Timeline events={TIMELINE} />
     </section>
   );
 }

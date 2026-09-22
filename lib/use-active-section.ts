@@ -3,10 +3,6 @@
 import { useEffect, useState } from "react";
 import { selectMostVisible } from "./active-section";
 
-type DocumentWithViewTransitions = Document & {
-  startViewTransition?: (callback: () => void) => void;
-};
-
 export function useActiveSection(ids: string[]): string {
   const [activeId, setActiveId] = useState(ids[0]);
 
@@ -20,13 +16,7 @@ export function useActiveSection(ids: string[]): string {
         }
         const best = selectMostVisible(ratios);
         if (!best || best === activeId) return;
-
-        const doc = document as DocumentWithViewTransitions;
-        if (doc.startViewTransition) {
-          doc.startViewTransition(() => setActiveId(best));
-        } else {
-          setActiveId(best);
-        }
+        setActiveId(best);
       },
       { threshold: [0, 0.25, 0.5, 0.75, 1] }
     );

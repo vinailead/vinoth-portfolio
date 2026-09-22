@@ -18,14 +18,10 @@ html {
   }
 }
 
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 200ms;
-}
-
 @theme inline {
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-display);
   --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -154,13 +150,17 @@ html {
   --color-tertiary: var(--md-sys-color-tertiary);
   --color-on-tertiary: var(--md-sys-color-on-tertiary);
   --color-on-primary: var(--md-sys-color-on-primary);
+  --color-secondary-raw: var(--md-sys-color-secondary);
   --color-on-secondary: var(--md-sys-color-on-secondary);
   --color-error: var(--md-sys-color-error);
   --color-on-error: var(--md-sys-color-on-error);
   --color-on-background: var(--md-sys-color-on-background);
 
-  --font-sans: var(--font-manrope);
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-dm-sans);
   --font-mono: var(--font-plex-mono);
+
+  --color-dot-grid: var(--md-sys-color-outline);
 }
 
 @layer base {
@@ -169,8 +169,63 @@ html {
   }
   body {
     @apply bg-background text-foreground;
+    letter-spacing: 0.01em;
   }
   html {
     @apply font-sans;
+  }
+}
+
+section[id],
+footer[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+.material-symbols-rounded {
+  font-family: "Material Symbols Rounded";
+  font-weight: normal;
+  font-style: normal;
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+}
+
+.bg-dot-grid {
+  background-image: radial-gradient(circle, var(--color-dot-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.12;
+}
+
+@keyframes hero-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+.animate-hero-glow {
+  animation: hero-glow 9s ease-in-out infinite;
+}
+
+.animate-hero-glow-slow {
+  animation: hero-glow 13s ease-in-out infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-glow,
+  .animate-hero-glow-slow {
+    animation: none;
   }
 }

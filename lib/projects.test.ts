@@ -3,9 +3,9 @@ import { filterProjectsByStatus } from "./projects";
 import type { Project } from "@/data/projects";
 
 const sample: Project[] = [
-  { id: "a", name: "A", description: "", status: "Live", startedAt: "2026-01-01" },
-  { id: "b", name: "B", description: "", status: "In Progress", startedAt: "2026-02-01" },
-  { id: "c", name: "C", description: "", status: "Live", startedAt: "2026-03-01" },
+  { id: "a", name: "A", description: "", status: "Live", startedAt: "2026-01-01", tech: [] },
+  { id: "b", name: "B", description: "", status: "In Progress", startedAt: "2026-02-01", tech: [] },
+  { id: "c", name: "C", description: "", status: "Live", startedAt: "2026-03-01", tech: [] },
 ];
 
 describe("filterProjectsByStatus", () => {

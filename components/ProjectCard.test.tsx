@@ -10,6 +10,7 @@ const liveProject: Project = {
   status: "Live",
   startedAt: "2026-01-01",
   url: "https://example.com",
+  tech: ["TypeScript", "Testing"],
 };
 
 describe("ProjectCard", () => {
@@ -31,5 +32,11 @@ describe("ProjectCard", () => {
   it("renders no link when url is absent", () => {
     render(<ProjectCard project={{ ...liveProject, url: undefined }} />);
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
+  });
+
+  it("renders each tech tag", () => {
+    render(<ProjectCard project={liveProject} />);
+    expect(screen.getByText("TypeScript")).toBeInTheDocument();
+    expect(screen.getByText("Testing")).toBeInTheDocument();
   });
 });

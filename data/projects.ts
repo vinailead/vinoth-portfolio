@@ -7,6 +7,7 @@ export interface Project {
   status: ProjectStatus;
   startedAt: string; // ISO date
   url?: string;
+  tech: string[];
 }
 
 export const PROJECTS: Project[] = [
@@ -17,6 +18,7 @@ export const PROJECTS: Project[] = [
       "A production-grade, multi-agent LangGraph pipeline that extracts 70+ structured fields from real telecom call transcripts, scores extraction quality against a 100-point QA model, and synthesizes board-level cost and AI-resolvability recommendations.",
     status: "Live",
     startedAt: "2026-05-17",
+    tech: ["LangGraph", "Multi-Agent", "QA Scoring"],
   },
   {
     id: "clearspend",
@@ -25,6 +27,7 @@ export const PROJECTS: Project[] = [
       "A personal-finance Android app: parses SMS bank alerts automatically and uses Gemini to read receipt photos, so a monthly budget builds itself instead of being manually logged.",
     status: "Prototype",
     startedAt: "2026-06-10",
+    tech: ["Android", "Gemini", "SMS Parsing"],
   },
   {
     id: "pulseguard-ai",
@@ -33,6 +36,7 @@ export const PROJECTS: Project[] = [
       "A human-copilot platform for telecom customer experience — surfaces at-risk conversations to agents in real time instead of replacing them.",
     status: "In Progress",
     startedAt: "2026-06-14",
+    tech: ["Human-Copilot", "Real-Time", "CX"],
   },
   {
     id: "signalharvest-ai",
@@ -41,6 +45,7 @@ export const PROJECTS: Project[] = [
       "A five-agent pipeline (Sentinel, Classifier, Scorer, Curator, Publisher) that turns public lead signals, including CFPB complaint data, into a ranked, curated intelligence feed.",
     status: "Live",
     startedAt: "2026-08-25",
+    tech: ["Multi-Agent", "CFPB Data", "Lead Intelligence"],
   },
   {
     id: "shanti-news",
@@ -49,6 +54,7 @@ export const PROJECTS: Project[] = [
       "A low-anxiety, zero-clickbait Indian news app: every headline is attributed to a named verified publisher, sensitive stories are opt-in blurred, and a daily edition guarantees editorial balance.",
     status: "Live",
     startedAt: "2026-09-08",
+    tech: ["News", "Editorial AI", "India"],
   },
   {
     id: "rag-portfolio",
@@ -58,5 +64,6 @@ export const PROJECTS: Project[] = [
     status: "Live",
     startedAt: "2026-09-07",
     url: "https://rag-portfolio-web.vercel.app",
+    tech: ["Groq", "Qdrant", "Milvus", "Weaviate"],
   },
 ];

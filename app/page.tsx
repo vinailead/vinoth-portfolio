@@ -1,13 +1,15 @@
 "use client";
 
-import { NavRail } from "@/components/nav/NavRail";
-import { BottomNav } from "@/components/nav/BottomNav";
+import { Icon } from "@/components/ui/icon";
+import { Nav } from "@/components/nav/Nav";
 import { NAV_ITEMS } from "@/components/nav/nav-items";
 import { useActiveSection } from "@/lib/use-active-section";
 import { Hero } from "@/components/sections/Hero";
+import { AboutSection } from "@/components/sections/AboutSection";
 import { ExperienceSection } from "@/components/sections/ExperienceSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
-import { AboutSection } from "@/components/sections/AboutSection";
+import { EducationSection } from "@/components/sections/EducationSection";
+import { SkillsSection } from "@/components/sections/SkillsSection";
 
 const SECTION_IDS = NAV_ITEMS.map((item) => item.id);
 
@@ -16,44 +18,57 @@ export default function Home() {
 
   return (
     <>
-      <NavRail activeId={activeId} />
-      <BottomNav activeId={activeId} />
-      <main className="md:pl-20">
+      <Nav activeId={activeId} />
+      <main>
         <Hero />
+        <AboutSection />
         <ExperienceSection />
         <ProjectsSection />
-        <AboutSection />
+        <EducationSection />
+        <SkillsSection />
       </main>
-      <footer id="contact" className="md:pl-20">
-        <div className="mx-auto max-w-5xl px-4 py-16 pb-24 md:pb-16">
-          <h2 className="mb-4 text-2xl font-semibold text-on-background">Contact</h2>
-          <ul className="flex flex-col gap-2 text-on-surface-variant">
-            <li>
-              <a className="underline underline-offset-4" href="mailto:vinoth.n@outlook.com">
-                vinoth.n@outlook.com
-              </a>
-            </li>
-            <li>
-              <a
-                className="underline underline-offset-4"
-                href="https://www.linkedin.com/in/vinothnataraj"
-                target="_blank"
-                rel="noreferrer"
-              >
-                linkedin.com/in/vinothnataraj
-              </a>
-            </li>
-            <li>
-              <a
-                className="underline underline-offset-4"
-                href="https://github.com/vindon"
-                target="_blank"
-                rel="noreferrer"
-              >
-                github.com/vindon
-              </a>
-            </li>
-          </ul>
+      <footer id="contact" className="relative overflow-hidden border-t border-border">
+        <div aria-hidden className="bg-dot-grid pointer-events-none absolute inset-0" />
+        <div className="relative mx-auto max-w-5xl px-4 py-14">
+          <div className="mb-4 flex items-center gap-3">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/18 text-primary">
+              <Icon name="mail" size={20} />
+            </span>
+            <h2 className="font-display text-3xl font-semibold text-foreground">
+              Let&apos;s talk.
+            </h2>
+          </div>
+          <p className="mb-8 max-w-xl text-muted-foreground">
+            Open to Senior Manager roles in Analytics, AI Strategy, CX Automation, or
+            Platform Strategy.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href="mailto:vinoth.n@outlook.com"
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition-all hover:border-primary/50 hover:bg-primary/5"
+            >
+              <Icon name="mail" size={16} />
+              vinoth.n@outlook.com
+            </a>
+            <a
+              href="https://www.linkedin.com/in/vinothnataraj"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition-all hover:border-primary/50 hover:bg-primary/5"
+            >
+              <Icon name="open_in_new" size={16} />
+              linkedin.com/in/vinothnataraj
+            </a>
+            <a
+              href="https://github.com/vindon"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition-all hover:border-primary/50 hover:bg-primary/5"
+            >
+              <Icon name="open_in_new" size={16} />
+              github.com/vindon
+            </a>
+          </div>
         </div>
       </footer>
     </>
