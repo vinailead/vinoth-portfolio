@@ -22,7 +22,7 @@ export function EducationSection() {
           >
             <div className="flex items-center gap-3">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/18 text-primary">
-                <Icon name="school" size={20} />
+                <Icon name="school" size={22} />
               </span>
               <div>
                 <h3 className="font-display text-lg font-semibold text-foreground">
@@ -44,7 +44,7 @@ export function EducationSection() {
         className="rounded-2xl border border-border bg-card p-6"
       >
         <div className="mb-4 flex items-center gap-2">
-          <Icon name="workspace_premium" size={16} className="text-primary/70" />
+          <Icon name="workspace_premium" size={18} className="text-primary/70" />
           <h3 className="font-mono text-xs font-medium tracking-wide text-muted-foreground uppercase">
             Certifications
           </h3>

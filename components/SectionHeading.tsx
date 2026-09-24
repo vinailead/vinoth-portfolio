@@ -19,7 +19,7 @@ export function SectionHeading({
       className="mb-10 flex items-center gap-3"
     >
       <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/18 text-primary">
-        <Icon name={icon} size={20} />
+        <Icon name={icon} size={22} />
       </span>
       <h2 className="font-display text-2xl font-semibold text-foreground">{children}</h2>
     </motion.div>

@@ -9,14 +9,7 @@ export function Nav({ activeId }: { activeId: string }) {
       aria-label="Primary"
       className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md"
     >
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
-        <a
-          href="#hero"
-          className="font-display text-sm font-semibold tracking-widest text-foreground"
-          aria-label="Vinoth Nataraj — back to top"
-        >
-          VN
-        </a>
+      <div className="mx-auto flex max-w-5xl items-center justify-end gap-4 px-4 py-3">
         <ul className="flex items-center gap-1.5 overflow-x-auto">
           {NAV_ITEMS.filter((item) => item.id !== "hero").map((item) => {
             const isActive = item.id === activeId;

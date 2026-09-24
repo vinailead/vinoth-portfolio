@@ -8,6 +8,10 @@ export interface Project {
   startedAt: string; // ISO date
   url?: string;
   tech: string[];
+  icon: string;
+  // Cycles the theme's 3 accent roles across cards for visual variety,
+  // same pattern as the Skills section.
+  accent: 0 | 1 | 2;
 }
 
 export const PROJECTS: Project[] = [
@@ -19,6 +23,8 @@ export const PROJECTS: Project[] = [
     status: "Live",
     startedAt: "2026-05-17",
     tech: ["LangGraph", "Multi-Agent", "QA Scoring"],
+    icon: "graphic_eq",
+    accent: 0,
   },
   {
     id: "clearspend",
@@ -28,6 +34,8 @@ export const PROJECTS: Project[] = [
     status: "Prototype",
     startedAt: "2026-06-10",
     tech: ["Android", "Gemini", "SMS Parsing"],
+    icon: "account_balance_wallet",
+    accent: 1,
   },
   {
     id: "pulseguard-ai",
@@ -37,6 +45,8 @@ export const PROJECTS: Project[] = [
     status: "In Progress",
     startedAt: "2026-06-14",
     tech: ["Human-Copilot", "Real-Time", "CX"],
+    icon: "support_agent",
+    accent: 2,
   },
   {
     id: "signalharvest-ai",
@@ -46,6 +56,8 @@ export const PROJECTS: Project[] = [
     status: "Live",
     startedAt: "2026-08-25",
     tech: ["Multi-Agent", "CFPB Data", "Lead Intelligence"],
+    icon: "search",
+    accent: 0,
   },
   {
     id: "shanti-news",
@@ -55,6 +67,8 @@ export const PROJECTS: Project[] = [
     status: "Live",
     startedAt: "2026-09-08",
     tech: ["News", "Editorial AI", "India"],
+    icon: "newspaper",
+    accent: 1,
   },
   {
     id: "rag-portfolio",
@@ -65,5 +79,7 @@ export const PROJECTS: Project[] = [
     startedAt: "2026-09-07",
     url: "https://rag-portfolio-web.vercel.app",
     tech: ["Groq", "Qdrant", "Milvus", "Weaviate"],
+    icon: "database",
+    accent: 2,
   },
 ];

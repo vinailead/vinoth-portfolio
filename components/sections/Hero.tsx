@@ -28,18 +28,25 @@ export function Hero() {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="relative shrink-0"
+          className="flex shrink-0 flex-col items-center gap-3"
         >
-          <div className="rounded-full bg-gradient-to-br from-primary via-primary/40 to-primary p-[3px] shadow-lg">
-            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-background md:h-28 md:w-28">
-              <span className="font-display text-xl font-semibold text-foreground md:text-2xl">
-                VN
-              </span>
+          <div className="relative">
+            <div className="rounded-full bg-gradient-to-br from-primary via-primary/40 to-primary p-[3px] shadow-lg">
+              <div className="flex h-28 w-28 items-center justify-center rounded-full bg-background md:h-36 md:w-36">
+                <span className="font-display text-2xl font-semibold text-foreground md:text-3xl">
+                  VN
+                </span>
+              </div>
             </div>
+            <span className="absolute -right-1 -bottom-1 flex h-7 w-7 items-center justify-center rounded-full border-2 border-background bg-primary text-primary-foreground">
+              <Icon name="verified" size={18} />
+            </span>
           </div>
-          <span className="absolute -right-1 -bottom-1 flex h-7 w-7 items-center justify-center rounded-full border-2 border-background bg-primary text-primary-foreground">
-            <Icon name="verified" size={16} />
-          </span>
+          <p className="text-center font-mono text-sm uppercase tracking-[0.2em] text-muted-foreground">
+            Vinoth Nataraj
+            <br />
+            Chennai, India
+          </p>
         </motion.div>
 
         <motion.div
@@ -48,9 +55,6 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
           className="flex flex-col gap-5"
         >
-          <p className="font-mono text-sm uppercase tracking-[0.2em] text-muted-foreground">
-            Vinoth Nataraj — Chennai, India
-          </p>
           <h1 className="text-balance font-display text-4xl leading-tight font-semibold text-foreground sm:text-5xl">
             AI &amp; Analytics leader who ships.
           </h1>

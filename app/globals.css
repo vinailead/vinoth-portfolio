@@ -149,6 +149,8 @@ html {
   --color-on-secondary-container: var(--md-sys-color-on-secondary-container);
   --color-tertiary: var(--md-sys-color-tertiary);
   --color-on-tertiary: var(--md-sys-color-on-tertiary);
+  --color-tertiary-container: var(--md-sys-color-tertiary-container);
+  --color-on-tertiary-container: var(--md-sys-color-on-tertiary-container);
   --color-on-primary: var(--md-sys-color-on-primary);
   --color-secondary-raw: var(--md-sys-color-secondary);
   --color-on-secondary: var(--md-sys-color-on-secondary);
@@ -186,8 +188,8 @@ footer[id] {
   font-weight: normal;
   font-style: normal;
   font-variation-settings:
-    "FILL" 0,
-    "wght" 400,
+    "FILL" 1,
+    "wght" 500,
     "GRAD" 0,
     "opsz" 24;
   display: inline-block;

@@ -11,6 +11,8 @@ const liveProject: Project = {
   startedAt: "2026-01-01",
   url: "https://example.com",
   tech: ["TypeScript", "Testing"],
+  icon: "code",
+  accent: 0,
 };
 
 describe("ProjectCard", () => {
