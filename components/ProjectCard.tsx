@@ -9,29 +9,55 @@ export function ProjectCard({ project }: { project: Project }) {
   const style = ACCENT_STYLES[project.accent];
 
   return (
-    <Card className="group flex flex-col justify-between gap-0 overflow-hidden border-border bg-card p-0 transition-all hover:-translate-y-0.5 hover:shadow-lg">
-      <div className={`flex h-28 shrink-0 items-center justify-center ${style.band}`}>
-        <Icon name={project.icon} size={36} className={style.bandText} />
+    <Card className="plum-card group flex flex-col justify-between gap-0 overflow-hidden border-border p-0 transition-all hover:-translate-y-0.5 hover:shadow-lg">
+      <div
+        className={`plum-banner-dots relative flex h-24 shrink-0 items-center justify-between px-6 ${style.band}`}
+      >
+        <div className="flex items-center gap-3">
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-background/85 shadow-xs">
+            <Icon name={project.icon} size={24} className="text-foreground" />
+          </span>
+          {project.pattern && (
+            <span className={`font-mono text-xs font-medium ${style.bandText}`}>
+              {project.pattern}
+            </span>
+          )}
+        </div>
+        <StatusChip status={project.status} />
       </div>
-      <div className="flex flex-1 flex-col justify-between bg-background">
+
+      <div className="flex flex-1 flex-col justify-between bg-card">
         <div className="flex flex-col gap-3 p-6">
-          <div className="flex items-start justify-between gap-2">
-            <h3 className="font-display text-lg font-semibold text-foreground">{project.name}</h3>
-            <StatusChip status={project.status} />
-          </div>
-          <p className="text-sm text-muted-foreground">{project.description}</p>
+          <h3 className="font-display text-lg font-semibold text-foreground">
+            {project.name}
+          </h3>
+
+          {project.businessProblem && (
+            <p className="rounded-lg border border-border/70 bg-background/70 px-3 py-2 text-xs leading-relaxed text-muted-foreground">
+              <span className="font-mono font-medium text-foreground">
+                Problem:{" "}
+              </span>
+              {project.businessProblem}
+            </p>
+          )}
+
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            {project.description}
+          </p>
+
           {project.tech.length > 0 && (
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-1.5 pt-1">
               {project.tech.map((tag) => (
-                <Badge key={tag} variant="secondary" className="font-normal">
+                <Badge key={tag} variant="secondary" className="font-mono text-[11px] font-normal">
                   {tag}
                 </Badge>
               ))}
             </div>
           )}
         </div>
+
         {project.url && (
-          <div className="border-t border-border bg-muted/40 px-6 py-3">
+          <div className="border-t border-border bg-surface-variant/35 px-6 py-3">
             <a
               href={project.url}
               target="_blank"

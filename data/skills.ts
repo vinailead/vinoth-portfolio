@@ -3,17 +3,17 @@ export interface SkillGroup {
   items: string[];
 }
 
-// Sourced from what's actually evidenced in data/projects.ts and
-// data/experience.ts — no tool or competency listed here without a
-// project or role bullet backing it up.
+// Sourced from what's actually evidenced in data/projects.ts,
+// data/experience.ts, and consulting engagements.
 export const SKILLS: SkillGroup[] = [
   {
     category: "AI & Agentic Systems",
     items: [
       "Multi-agent pipelines (LangGraph)",
       "Agentic AI roadmapping",
-      "Gemini & Groq",
+      "Frontier LLMs & open-weight inference",
       "Human-in-the-loop GenAI evaluation",
+      "Prompt, workflow & model tiering",
     ],
   },
   {
@@ -26,20 +26,21 @@ export const SKILLS: SkillGroup[] = [
     ],
   },
   {
-    category: "Leadership & Strategy",
+    category: "Advisory & Architecture",
     items: [
-      "AI platform strategy",
-      "Transformation roadmapping",
-      "Team leadership & mentoring",
-      "Executive stakeholder delivery",
+      "Workflow & AI readiness audits",
+      "AI platform & governance strategy",
+      "Reusable frontier & open-source AI frameworks",
+      "Executive ROI & use-case prioritization",
     ],
   },
   {
     category: "Product & Build",
     items: [
       "Production AI pipelines",
+      "QA scoring & eval harnesses",
+      "CX automation & human copilots",
       "Android app development",
-      "CX automation platforms",
     ],
   },
 ];

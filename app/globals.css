@@ -171,7 +171,13 @@ html {
   }
   body {
     @apply bg-background text-foreground;
-    letter-spacing: 0.01em;
+    font-weight: 480;
+    background-image:
+      radial-gradient(ellipse 75% 40% at 15% 0%, rgba(219, 234, 254, 0.35) 0%, transparent 65%),
+      radial-gradient(ellipse 65% 38% at 88% 12%, rgba(224, 231, 255, 0.28) 0%, transparent 65%),
+      radial-gradient(circle, color-mix(in srgb, var(--color-primary) 9%, transparent) 0.65px, transparent 0.65px);
+    background-size: 100% 100%, 100% 100%, 22px 22px;
+    background-attachment: fixed, fixed, scroll;
   }
   html {
     @apply font-sans;
@@ -200,34 +206,122 @@ footer[id] {
 }
 
 .bg-dot-grid {
-  background-image: radial-gradient(circle, var(--color-dot-grid) 1px, transparent 1px);
-  background-size: 24px 24px;
-  opacity: 0.12;
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-primary) 13%, transparent) 0.75px,
+    transparent 0.75px
+  );
+  background-size: 20px 20px;
 }
 
-@keyframes hero-glow {
-  0%,
-  100% {
-    opacity: 0.55;
-    transform: scale(1);
+.plum-card {
+  background: color-mix(in srgb, var(--color-card) 94%, transparent);
+  backdrop-filter: blur(8px);
+  box-shadow:
+    0 1px 0 0 color-mix(in srgb, var(--color-primary) 10%, transparent) inset,
+    0 10px 28px -18px color-mix(in srgb, var(--color-primary) 20%, transparent);
+}
+
+.plum-banner-dots {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-primary) 9%, transparent) 0.65px,
+    transparent 0.65px
+  );
+  background-size: 16px 16px;
+}
+
+/* Native CSS scroll progress indicator (progressive enhancement) */
+.scroll-progress-bar {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 60;
+  height: 2px;
+  background: var(--color-primary);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes grow-scroll-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress-bar {
+      animation: grow-scroll-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
   }
-  50% {
-    opacity: 1;
-    transform: scale(1.12);
+}
+
+/* Native <details> accordion with progressive-enhancement intrinsic height transition */
+.consulting-accordion details {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.consulting-accordion details:last-child {
+  border-bottom: none;
+}
+
+.consulting-accordion summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.15rem 0;
+  font-weight: 500;
+  color: var(--color-foreground);
+}
+
+.consulting-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.consulting-accordion summary::before {
+  content: "";
+  inline-size: 1rem;
+  block-size: 1rem;
+  flex-shrink: 0;
+  background-color: var(--color-primary);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+  rotate: -90deg;
+}
+
+.consulting-accordion details[open] > summary::before {
+  rotate: 0deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .consulting-accordion summary::before {
+    transition: rotate 0.2s ease-out;
   }
 }
 
-.animate-hero-glow {
-  animation: hero-glow 9s ease-in-out infinite;
+.consulting-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
 }
 
-.animate-hero-glow-slow {
-  animation: hero-glow 13s ease-in-out infinite reverse;
+.consulting-accordion details:not([open])::details-content {
+  block-size: 0;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .animate-hero-glow,
-  .animate-hero-glow-slow {
-    animation: none;
+@media (prefers-reduced-motion: no-preference) {
+  .consulting-accordion details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.28s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
   }
 }

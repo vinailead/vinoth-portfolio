@@ -15,26 +15,41 @@ export function ProjectsSection() {
   const visible = filterProjectsByStatus(PROJECTS, status);
 
   return (
-    <section id="projects" className="mx-auto max-w-5xl px-4 py-12">
-      <SectionHeading icon="account_tree">Projects</SectionHeading>
-      <Tabs value={status} onValueChange={(value) => setStatus(value as ProjectStatus | "All")}>
-        <TabsList>
+    <section
+      id="projects"
+      className="border-b border-border/70 py-16 md:py-20"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="mb-8 flex flex-col gap-3">
+          <SectionHeading icon="deployed_code" className="mb-1">
+            Built &amp; Shipped Systems
+          </SectionHeading>
+          <p className="max-w-2xl text-base leading-relaxed text-muted-foreground">
+            I don&apos;t only write strategy decks. Since January 2026, I have
+            architected and built six working AI systems across multi-agent QA,
+            enterprise RAG, lead intelligence, and real-time CX copilots.
+          </p>
+        </div>
+
+        <Tabs value={status} onValueChange={(value) => setStatus(value as ProjectStatus | "All")}>
+          <TabsList>
+            {TABS.map((tab) => (
+              <TabsTrigger key={tab} value={tab}>
+                {tab}
+              </TabsTrigger>
+            ))}
+          </TabsList>
           {TABS.map((tab) => (
-            <TabsTrigger key={tab} value={tab}>
-              {tab}
-            </TabsTrigger>
+            <TabsContent key={tab} value={tab}>
+              <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
+                {visible.map((project) => (
+                  <ProjectCard key={project.id} project={project} />
+                ))}
+              </div>
+            </TabsContent>
           ))}
-        </TabsList>
-        {TABS.map((tab) => (
-          <TabsContent key={tab} value={tab}>
-            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {visible.map((project) => (
-                <ProjectCard key={project.id} project={project} />
-              ))}
-            </div>
-          </TabsContent>
-        ))}
-      </Tabs>
+        </Tabs>
+      </div>
     </section>
   );
 }

@@ -7,10 +7,22 @@ export function Nav({ activeId }: { activeId: string }) {
   return (
     <nav
       aria-label="Primary"
-      className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md"
+      className="fixed inset-x-0 top-0 z-50 border-b border-border/80 bg-background/85 backdrop-blur-md"
     >
-      <div className="mx-auto flex max-w-5xl items-center justify-end gap-4 px-4 py-3">
-        <ul className="flex items-center gap-1.5 overflow-x-auto">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <a
+          href="#hero"
+          className="group flex shrink-0 items-center gap-2.5 text-sm font-medium text-foreground"
+        >
+          <span className="flex h-7 w-7 items-center justify-center rounded-md border border-primary/40 bg-primary/15 font-mono text-xs font-semibold text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+            VN
+          </span>
+          <span className="hidden font-display font-semibold tracking-tight sm:inline">
+            Vinoth Nataraj
+          </span>
+        </a>
+
+        <ul className="flex items-center gap-1 overflow-x-auto">
           {NAV_ITEMS.filter((item) => item.id !== "hero").map((item) => {
             const isActive = item.id === activeId;
             return (
@@ -28,7 +40,7 @@ export function Nav({ activeId }: { activeId: string }) {
                   {isActive && (
                     <motion.span
                       layoutId="nav-active"
-                      className="absolute inset-0 -z-10 rounded-full border border-primary/45 bg-primary/18"
+                      className="absolute inset-0 -z-10 rounded-full border border-primary/45 bg-primary/15"
                       transition={{ type: "spring", stiffness: 400, damping: 32 }}
                     />
                   )}

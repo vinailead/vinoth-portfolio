@@ -14,14 +14,14 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Vinoth Nataraj — AI & Analytics Leader",
+  title: "Vinoth Nataraj — AI Consultant, Architect & Builder",
   description:
-    "AI and analytics leadership plus hands-on builds — telecom call intelligence, CX automation, and lead intelligence, shipped since January 2026.",
+    "Workflow assessments, AI solution architecture, and production builds grounded in reusable frontier LLM and open-source engineering frameworks.",
   metadataBase: new URL("https://vinothnataraj.com"),
   openGraph: {
-    title: "Vinoth Nataraj — AI & Analytics Leader",
+    title: "Vinoth Nataraj — AI Consultant, Architect & Builder",
     description:
-      "AI and analytics leadership plus hands-on builds — shipped since January 2026.",
+      "I help teams identify where AI actually pays off, choose the right architecture, and ship it to production.",
     url: "https://vinothnataraj.com",
     siteName: "Vinoth Nataraj",
     type: "website",
@@ -30,7 +30,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${plexMono.variable}`}>
+    <html
+      lang="en"
+      className={`${dmSans.variable} ${plexMono.variable}`}
+    >
       <head>
         <link
           rel="stylesheet"

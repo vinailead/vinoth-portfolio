@@ -10,8 +10,11 @@ const CATEGORY_ICONS = ["smart_toy", "bar_chart", "explore", "build"];
 
 export function SkillsSection() {
   return (
-    <section id="skills" className="mx-auto max-w-5xl px-4 py-12">
-      <SectionHeading icon="layers">Skills</SectionHeading>
+    <section id="skills" className="border-b border-border/70 py-14 md:py-16">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <SectionHeading icon="layers" className="mb-8">
+        Technical &amp; Advisory Capabilities
+      </SectionHeading>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {SKILLS.map((group, i) => {
@@ -47,6 +50,7 @@ export function SkillsSection() {
             </motion.div>
           );
         })}
+      </div>
       </div>
     </section>
   );
