@@ -4,27 +4,27 @@ import userEvent from "@testing-library/user-event";
 import { IndustryStandardsSection } from "./IndustryStandardsSection";
 
 describe("IndustryStandardsSection", () => {
-  it("displays Composable Workflows by default and switches across all four frontier & open-source engineering pillars", async () => {
+  it("displays Context & Harness Engineering by default and switches across all four frontier engineering pillars", async () => {
     const user = userEvent.setup();
     render(<IndustryStandardsSection />);
 
     expect(
-      screen.getByRole("heading", { name: "Deterministic Orchestration & Tool Contracts" })
+      screen.getByRole("heading", { name: "Lean Harnesses, Context Budgets & Durable StateGraphs" })
     ).toBeInTheDocument();
 
-    await user.click(screen.getByRole("tab", { name: /Evals & Model Routing/i }));
+    await user.click(screen.getByRole("tab", { name: /Evals & Tokenomics/i }));
     expect(
-      screen.getByRole("heading", { name: "Benchmark-Driven Frontier & Open-Weight Tiering" })
+      screen.getByRole("heading", { name: "Producer/Checker Gates & Tiered Model Routing" })
     ).toBeInTheDocument();
 
-    await user.click(screen.getByRole("tab", { name: /Grounding & Security/i }));
+    await user.click(screen.getByRole("tab", { name: /Active Metadata & MCP/i }));
     expect(
-      screen.getByRole("heading", { name: "Enterprise Retrieval & Defense-in-Depth" })
+      screen.getByRole("heading", { name: "Lineage-Aware Context Layer & Runtime Policy Enforcement" })
     ).toBeInTheDocument();
 
-    await user.click(screen.getByRole("tab", { name: /LLMOps & Oversight/i }));
+    await user.click(screen.getByRole("tab", { name: /Observability & ADLC/i }));
     expect(
-      screen.getByRole("heading", { name: "Production Governance & Human Accountability" })
+      screen.getByRole("heading", { name: "Super-Step Replay, Provenance & Human Accountability" })
     ).toBeInTheDocument();
   });
 

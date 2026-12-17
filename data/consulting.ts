@@ -35,12 +35,12 @@ export const ENGAGEMENT_TRACKS: EngagementTrack[] = [
     duration: "2–4 weeks",
     bestFor: "Teams choosing between prompting, RAG, workflows, agents, or SaaS vendors.",
     summary:
-      "I design the simplest architecture that meets your accuracy and latency targets, select model tiers without vendor lock-in, and establish the evaluation harness before code scales.",
+      "I design lean, durable agent harnesses and context layers that meet your accuracy and latency targets, select model tiers without vendor lock-in, and lock executable specs and eval gates before code scales.",
     deliverables: [
-      "Reference architecture (retrieval, orchestration, model routing, and fallbacks)",
-      "Build-vs-buy trade-off memo with projected token and infra unit costs",
-      "Security, privacy, and human-in-the-loop guardrail specification",
-      "Golden dataset and automated eval rubric for pre-launch sign-off",
+      "Spec-driven architecture (spec.md, durable StateGraphs, just-in-time retrieval, model routing)",
+      "Build-vs-buy trade-off memo with projected tokenomics and infra unit costs",
+      "Active metadata, lineage, NHI runtime policy, and interrupt() HITL specification",
+      "Golden calibration dataset and decoupled Producer/Checker eval rubric",
     ],
     icon: "architecture",
     accent: 1,
@@ -52,12 +52,12 @@ export const ENGAGEMENT_TRACKS: EngagementTrack[] = [
     duration: "4–8 weeks",
     bestFor: "Teams that want a working system in production, not a slide deck.",
     summary:
-      "I build the production pipeline, wire human-in-the-loop review and QA scoring, validate in shadow mode against real traffic, and transfer ownership cleanly to your team.",
+      "I ship the production harness, wire durable checkpoints, MCP connectors, and Producer/Checker QA gates, calibrate in shadow mode against real traffic, and hand off clean runbooks to your engineers.",
     deliverables: [
-      "Production pipeline (LangGraph, RAG, or copilot UI) with observability",
-      "Automated QA scoring and regression checks on every prompt or model change",
-      "Shadow-mode accuracy report benchmarked against current human baseline",
-      "Runbooks, architecture docs, and handover sessions for internal engineers",
+      "Durable StateGraph harness, MCP tool contracts, and super-step OTel observability",
+      "Automated Producer/Checker QA gates and regression checks on every spec or model change",
+      "Shadow-mode calibration report benchmarked against SME human judgment",
+      "Executable specs, runbooks, and handover sessions for internal engineers",
     ],
     icon: "deployed_code",
     accent: 2,
@@ -193,62 +193,62 @@ export interface IndustryStandard {
 export const INDUSTRY_STANDARDS: IndustryStandard[] = [
   {
     id: "workflows",
-    provider: "Composable Workflows",
-    framework: "Deterministic Orchestration & Tool Contracts",
+    provider: "Context & Harness Engineering",
+    framework: "Lean Harnesses, Context Budgets & Durable StateGraphs",
     tagline:
-      "Earn complexity. Start with explicit, testable pipelines before introducing autonomous agent loops.",
+      "Treat context as a strict budget, lean on the model over brittle glue, and checkpoint every super-step.",
     principles: [
-      "Prefer augmented LLMs and composable patterns (chaining, routing, parallelization, evaluator-optimizer) before giving any model unbounded autonomy.",
-      "Design clean, portable tool interfaces with strict typed schemas and explicit error contracts that behave consistently across frontier APIs and open-weight models.",
-      "Build inspectable state checkpoints and clear stopping conditions so engineers and operators can trace, pause, or override execution.",
+      "Prevent context rot using just-in-time retrieval, progressive disclosure, and bounded context budgets instead of stuffing raw histories into prompts.",
+      "Build durable StateGraph harnesses with persistent thread_id checkpoints and dynamic interrupt() / Command(resume=...) pauses for human-in-the-loop oversight.",
+      "Drive delivery through spec-driven engineering (executable spec.md, plan.md, tasks.md) and explicit read-only-by-default tool boundaries.",
     ],
     inPractice:
-      "Every client system starts as a modular workflow graph with swappable model adapters. We only add agentic loops where the step count genuinely cannot be known up front.",
+      "Every engagement begins with deterministic triage and an executable spec. We only introduce agentic loops where the step count genuinely cannot be known up front.",
     accent: 0,
   },
   {
     id: "evals",
-    provider: "Evals & Model Routing",
-    framework: "Benchmark-Driven Frontier & Open-Weight Tiering",
+    provider: "Evals & Tokenomics",
+    framework: "Producer/Checker Gates & Tiered Model Routing",
     tagline:
-      "Measure before you scale. Automated eval harnesses and tiered inference beat prompt guesswork.",
+      "Never let an agent grade its own homework. Decoupled evaluators and tiered routing beat prompt guesswork.",
     principles: [
-      "Build task-specific golden datasets, deterministic assertions, and rubric graders before tuning prompts, swapping weights, or scaling traffic.",
-      "Route routine extraction, classification, and formatting to fast open-weight or small models, reserving frontier reasoning models for complex synthesis.",
-      "Layer defenses across input validation, tool-risk tiers, and schema-enforced output checks instead of trusting a single system prompt.",
+      "Decouple generation from verification using independent Producer/Checker gates, SME-calibrated golden datasets, and deterministic schema assertions.",
+      "Route routine classification and extraction to fast open-weight or small models, reserving frontier reasoning models for high-ambiguity synthesis.",
+      "Validate every write-capable system in shadow mode first—measuring MAE, recall, and false-escalation rates before granting live write permissions.",
     ],
     inPractice:
-      "I deliver a runnable eval harness alongside every build so your team can benchmark frontier vs. open-source models on accuracy, latency, and unit cost before launch.",
+      "Every delivery includes a runnable eval harness and shadow-mode scorecard so your team can swap frontier or open-weight models without rewriting workflow code.",
     accent: 1,
   },
   {
     id: "grounding",
-    provider: "Grounding & Security",
-    framework: "Enterprise Retrieval & Defense-in-Depth",
+    provider: "Active Metadata & MCP",
+    framework: "Lineage-Aware Context Layer & Runtime Policy Enforcement",
     tagline:
-      "Anchor every output in verified enterprise data, least-privilege access, and measurable KPIs.",
+      "Model capability is rarely the enterprise bottleneck—governed, lineage-aware context is.",
     principles: [
-      "Audit workflow bottlenecks, data quality, and access controls before writing inference code — stronger models rarely fix a broken upstream process.",
-      "Ground generation in versioned knowledge stores using hybrid dense-plus-lexical retrieval, reranking, and mandatory source span citations.",
-      "Apply defense-in-depth controls across both hosted and self-hosted stacks: permission-scoped retrieval, prompt-injection sanitization, and PII redaction.",
+      "Ground agents in an active metadata and lineage context layer rather than static catalogs so upstream schema drift never causes silent hallucinations.",
+      "Expose enterprise tools through risk-tiered Model Context Protocol (MCP) contracts with Non-Human Identity (NHI) least-privilege scoping.",
+      "Enforce dynamic PII redaction, prompt-injection screening, and hard evidence-sufficiency abstention at runtime before inference or write-back.",
     ],
     inPractice:
-      "During discovery, I map data boundaries, permissions, and retrieval quality up front so prototypes clear security review without architectural rewrites.",
+      "During discovery, I map lineage, metadata freshness, and NHI access boundaries up front so prototypes clear enterprise security review without rewrites.",
     accent: 2,
   },
   {
     id: "governance",
-    provider: "LLMOps & Oversight",
-    framework: "Production Governance & Human Accountability",
+    provider: "Observability & ADLC",
+    framework: "Super-Step Replay, Provenance & Human Accountability",
     tagline:
-      "Design for observability, reproducibility, and human-in-the-loop control from day one.",
+      "Design for step-level replay, regulatory traceability, and hard write-locks from day one.",
     principles: [
-      "Run AI workloads with versioned prompts, pinned model snapshots, environment separation, token budgets, and structured trace telemetry.",
-      "Enforce reliability, fairness, privacy, and transparency gates before exposing model outputs to customers or regulated business processes.",
-      "Define explicit confidence thresholds, deterministic fallbacks, and human review queues whenever policy boundaries or edge cases trigger.",
+      "Instrument every super-step, checkpoint write, and MCP tool invocation with OpenTelemetry spans, token accounting, and replayable audit trails.",
+      "Enforce read-only-by-default execution with blast-radius diffs and role-gated human approval before any state-mutating system-of-record write.",
+      "Capture every operator edit or override into a structured correction log that continuously calibrates prompts, rubrics, and eval suites.",
     ],
     inPractice:
-      "High-stakes workflows ship with shadow-mode validation, auditable decision logs, and operator review queues modeled on enterprise production operations.",
+      "High-stakes workflows ship with shadow-mode validation, column-to-decision provenance, and operator review queues built for regulated production operations.",
     accent: 0,
   },
 ];

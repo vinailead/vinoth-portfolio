@@ -18,6 +18,20 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   {
+    id: "agentic-ai-studio",
+    name: "Agentic AI Studio (ADLC Reference Platform)",
+    pattern: "MCP v2 · Bounded Harness · HITL · Evals",
+    businessProblem:
+      "Enterprises need proof that agentic AI can run with zero stray decisions, RBAC zero-leak, PII masking, and Frontier vs. Open-Weight cost control.",
+    description:
+      "A full-stack TypeScript + Python ADLC showcase featuring a Master Consultant Agent and 5 transferable enterprise systems (Deep Research, Business AI Brain, AI Shadow, Compliance QA, and Bounded Ops Action) with hard TIER_2 HITL approval locks, MCP v2 tool servers, golden evals, and OpenTelemetry traces.",
+    status: "Live",
+    startedAt: "2026-12-17",
+    tech: ["Python", "FastAPI", "MCP v2", "Next.js", "Frontier + Open-Weight"],
+    icon: "hub",
+    accent: 0,
+  },
+  {
     id: "telecom-call-intelligence",
     name: "Telecom Call Intelligence",
     pattern: "Multi-Agent Evaluator Graph",

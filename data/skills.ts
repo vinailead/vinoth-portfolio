@@ -7,40 +7,40 @@ export interface SkillGroup {
 // data/experience.ts, and consulting engagements.
 export const SKILLS: SkillGroup[] = [
   {
-    category: "AI & Agentic Systems",
+    category: "Context & Harness Engineering",
     items: [
-      "Multi-agent pipelines (LangGraph)",
-      "Agentic AI roadmapping",
-      "Frontier LLMs & open-weight inference",
-      "Human-in-the-loop GenAI evaluation",
-      "Prompt, workflow & model tiering",
+      "Durable StateGraphs, checkpoints & interrupt() HITL",
+      "Context engineering & progressive disclosure",
+      "Spec-driven delivery (spec.md / plan.md) & agentic workflows",
+      "Frontier LLMs & open-weight model routing",
+      "Producer/Checker eval harnesses & shadow-mode trials",
     ],
   },
   {
-    category: "Analytics & Data",
+    category: "Active Metadata, MCP & Data",
     items: [
-      "Retrieval-augmented generation (Qdrant, Milvus, Weaviate)",
-      "Risk & portfolio analytics",
-      "Cohort & vintage analysis",
-      "Google Analytics measurement",
+      "Active metadata, lineage-aware context layers & RAG",
+      "Risk-tiered MCP contracts & NHI runtime policies",
+      "Risk, portfolio & unit-economics analytics",
+      "Super-step observability & OpenTelemetry tracing",
     ],
   },
   {
     category: "Advisory & Architecture",
     items: [
-      "Workflow & AI readiness audits",
-      "AI platform & governance strategy",
-      "Reusable frontier & open-source AI frameworks",
-      "Executive ROI & use-case prioritization",
+      "Workflow determinism & AI readiness audits",
+      "ADLC governance & security-by-design strategy",
+      "Reusable frontier & open-weight AI frameworks",
+      "Tokenomics modeling & executive ROI prioritization",
     ],
   },
   {
     category: "Product & Build",
     items: [
-      "Production AI pipelines",
-      "QA scoring & eval harnesses",
-      "CX automation & human copilots",
-      "Android app development",
+      "Production agentic pipelines & bounded ops tools",
+      "Automated QA rubric scoring & calibration loops",
+      "Read-only shadow copilots & operator review UIs",
+      "Full-stack web & Android engineering",
     ],
   },
 ];
