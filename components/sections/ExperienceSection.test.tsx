@@ -7,11 +7,13 @@ describe("ExperienceSection", () => {
     render(<ExperienceSection />);
     expect(screen.getByText("$27M")).toBeInTheDocument();
     expect(screen.getByText(/annual cost-to-serve savings delivered at verizon/i)).toBeInTheDocument();
+    expect(screen.getByText("$5B+")).toBeInTheDocument();
+    expect(screen.getByText("$400M")).toBeInTheDocument();
   });
 
-  it("renders the Verizon role with its bullets", () => {
+  it("omits resume-style employer job cards", () => {
     render(<ExperienceSection />);
-    expect(screen.getByText("Verizon")).toBeInTheDocument();
-    expect(screen.getByText(/\$400M agentic AI transformation roadmap/i)).toBeInTheDocument();
+    expect(screen.queryByText(/CClyticX Services/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Senior Manager, Product Dev\/Mgmt/i)).not.toBeInTheDocument();
   });
 });
