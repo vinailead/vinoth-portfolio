@@ -9,6 +9,7 @@ import { Hero } from "@/components/sections/Hero";
 import { ConsultingPracticeSection } from "@/components/sections/ConsultingPracticeSection";
 import { SolutionSelectorSection } from "@/components/sections/SolutionSelectorSection";
 import { IndustryStandardsSection } from "@/components/sections/IndustryStandardsSection";
+import { BenchmarkShowcaseSection } from "@/components/sections/BenchmarkShowcaseSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { ExperienceSection } from "@/components/sections/ExperienceSection";
 
@@ -26,6 +27,7 @@ export default function Home() {
         <ConsultingPracticeSection />
         <SolutionSelectorSection />
         <IndustryStandardsSection />
+        <BenchmarkShowcaseSection />
         <ProjectsSection />
         <ExperienceSection />
       </main>
