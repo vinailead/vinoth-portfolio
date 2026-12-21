@@ -13,10 +13,13 @@ describe("BenchmarkShowcaseSection", () => {
     expect(screen.getAllByText(/Track B: Frontier API/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/Track C: Tiered Hybrid/i).length).toBeGreaterThanOrEqual(1);
 
-    fireEvent.click(screen.getByRole("tab", { name: /Live Run/i }));
     expect(
-      screen.getByText(/Real-Time OpenRouter Execution/i),
-    ).toBeInTheDocument();
+      screen.getByRole("link", { name: /Open Dispute Workbench/i }),
+    ).toHaveAttribute("href", "http://localhost:3001/disputes");
+    expect(
+      screen.getByRole("link", { name: /Open Live Benchmarks Lab/i }),
+    ).toHaveAttribute("href", "http://localhost:3001/benchmarks");
+    expect(screen.queryByRole("tab", { name: /Live Run/i })).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("tab", { name: /Governed RSI Loop/i }));
     expect(
