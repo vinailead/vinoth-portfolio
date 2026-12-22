@@ -21,7 +21,7 @@ export function ConsultingPracticeSection() {
             end-to-end production build.
           </p>
         </div>
-        <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+        <span className="font-sans tabular-nums text-xs uppercase tracking-wider text-muted-foreground">
           Fixed-scope or fractional advisory
         </span>
       </div>
@@ -40,10 +40,10 @@ export function ConsultingPracticeSection() {
             >
               <div className="flex flex-col gap-4">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs font-medium tracking-wider text-muted-foreground uppercase">
+                  <span className="font-sans tabular-nums text-xs font-medium tracking-wider text-muted-foreground uppercase">
                     {track.phase}
                   </span>
-                  <span className="rounded-full border border-border bg-background px-2.5 py-0.5 font-mono text-[11px] text-foreground">
+                  <span className="rounded-full border border-border bg-background px-2.5 py-0.5 font-sans tabular-nums text-[11px] text-foreground">
                     {track.duration}
                   </span>
                 </div>
@@ -64,7 +64,7 @@ export function ConsultingPracticeSection() {
                 </p>
 
                 <div className="rounded-xl border border-border/70 bg-background/70 p-3.5">
-                  <p className="mb-2 font-mono text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
+                  <p className="mb-2 font-sans tabular-nums text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
                     What you get
                   </p>
                   <ul className="space-y-2 text-xs leading-relaxed text-foreground">

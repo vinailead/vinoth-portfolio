@@ -26,8 +26,9 @@ export function ProjectsSection() {
           </SectionHeading>
           <p className="max-w-2xl text-base leading-relaxed text-muted-foreground">
             I don&apos;t only write strategy decks. Since January 2026, I have
-            architected and built six working AI systems across multi-agent QA,
-            enterprise RAG, lead intelligence, and real-time CX copilots.
+            architected and built {PROJECTS.length} working AI systems across
+            multi-agent QA, enterprise RAG, lead intelligence, and real-time CX
+            copilots.
           </p>
         </div>
 

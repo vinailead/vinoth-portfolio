@@ -39,7 +39,7 @@ export default function Home() {
                 <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/15 text-primary">
                   <Icon name="mail" size={22} />
                 </span>
-                <span className="font-mono text-xs tracking-wider text-muted-foreground uppercase">
+                <span className="font-sans tabular-nums text-xs tracking-wider text-muted-foreground uppercase">
                   Start a conversation
                 </span>
               </div>
@@ -92,27 +92,27 @@ export default function Home() {
             </div>
 
             <div className="rounded-2xl border border-border bg-card p-6 lg:col-span-5">
-              <p className="mb-3 font-mono text-xs font-medium tracking-wider text-muted-foreground uppercase">
+              <p className="mb-3 font-sans tabular-nums text-xs font-medium tracking-wider text-muted-foreground uppercase">
                 Helpful context for a first note
               </p>
               <ul className="space-y-2.5 text-sm text-muted-foreground">
                 <li className="flex items-start gap-2.5">
-                  <span className="font-mono text-xs text-primary">01</span>
+                  <span className="font-sans tabular-nums text-xs text-primary">01</span>
                   <span>Which team or workflow is feeling the bottleneck today</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="font-mono text-xs text-primary">02</span>
+                  <span className="font-sans tabular-nums text-xs text-primary">02</span>
                   <span>Rough volume (tickets, calls, documents, or hours/week)</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="font-mono text-xs text-primary">03</span>
+                  <span className="font-sans tabular-nums text-xs text-primary">03</span>
                   <span>Whether you need an audit, architecture spec, or a build</span>
                 </li>
               </ul>
             </div>
           </div>
 
-          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-border/70 pt-6 font-mono text-xs text-muted-foreground">
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-border/70 pt-6 font-sans tabular-nums text-xs text-muted-foreground">
             <span>© {new Date().getFullYear()} Vinoth Nataraj</span>
             <span>AI Consulting · Architecture · Production Builds</span>
           </div>

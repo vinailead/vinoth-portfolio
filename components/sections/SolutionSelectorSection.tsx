@@ -150,7 +150,7 @@ export function SolutionSelectorSection() {
           {/* Top header + Complexity Meter */}
           <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border/80 bg-primary-container/25 px-6 py-5">
             <div className="flex flex-col gap-1">
-              <span className="font-mono text-xs font-medium tracking-wider text-primary uppercase">
+              <span className="font-sans tabular-nums text-xs font-medium tracking-wider text-primary uppercase">
                 Scenario · {active.scenario}
               </span>
               <h3 className="font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl">
@@ -158,7 +158,7 @@ export function SolutionSelectorSection() {
               </h3>
             </div>
             <div className="flex items-center gap-3 rounded-xl border border-border bg-card px-3.5 py-2">
-              <span className="font-mono text-[11px] font-medium text-muted-foreground uppercase">
+              <span className="font-sans tabular-nums text-[11px] font-medium text-muted-foreground uppercase">
                 Complexity: {active.complexity}
               </span>
               <div className="flex gap-1" aria-hidden="true">
@@ -179,10 +179,10 @@ export function SolutionSelectorSection() {
           {/* Rich visual architecture flow diagram */}
           <div className="plum-banner-dots border-b border-border/80 bg-surface-variant/35 px-6 py-7">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-              <p className="font-mono text-[11px] font-semibold tracking-wider text-foreground uppercase">
+              <p className="font-sans tabular-nums text-[11px] font-semibold tracking-wider text-foreground uppercase">
                 Reference Execution Flow
               </p>
-              <div className="flex flex-wrap gap-2 font-mono text-[11px]">
+              <div className="flex flex-wrap gap-2 font-sans tabular-nums text-[11px]">
                 <span className="rounded-md border border-border bg-card px-2 py-0.5 text-foreground">
                   Latency: {telemetry.latency}
                 </span>
@@ -202,7 +202,7 @@ export function SolutionSelectorSection() {
                     className={`flex flex-1 flex-col gap-2 rounded-xl border p-4 transition-transform ${nodeTone(node.role)}`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[10px] font-semibold tracking-wider opacity-80">
+                      <span className="font-sans tabular-nums text-[10px] font-semibold tracking-wider opacity-80">
                         0{index + 1} · {roleLabel(node.role)}
                       </span>
                       <Icon name={roleIcon(node.role)} size={16} className="opacity-85" />
@@ -243,7 +243,7 @@ export function SolutionSelectorSection() {
           {/* Rationale + Anti-Overengineering + Evals */}
           <div className="grid grid-cols-1 divide-y divide-border/80 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
             <div className="p-6">
-              <div className="mb-2 flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-foreground uppercase">
+              <div className="mb-2 flex items-center gap-2 font-sans tabular-nums text-xs font-semibold tracking-wider text-foreground uppercase">
                 <Icon name="check_circle" size={16} className="text-primary" />
                 Architecture Rationale
               </div>
@@ -253,7 +253,7 @@ export function SolutionSelectorSection() {
             </div>
 
             <div className="p-6">
-              <div className="mb-2 flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-foreground uppercase">
+              <div className="mb-2 flex items-center gap-2 font-sans tabular-nums text-xs font-semibold tracking-wider text-foreground uppercase">
                 <Icon name="block" size={16} className="text-secondary-raw" />
                 Why Not Something Heavier?
               </div>
@@ -264,7 +264,7 @@ export function SolutionSelectorSection() {
 
             <div className="flex flex-col justify-between gap-4 p-6">
               <div>
-                <div className="mb-2 flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-foreground uppercase">
+                <div className="mb-2 flex items-center gap-2 font-sans tabular-nums text-xs font-semibold tracking-wider text-foreground uppercase">
                   <Icon name="fact_check" size={16} className="text-tertiary" />
                   Pre-Launch Eval Gate
                 </div>
@@ -276,7 +276,7 @@ export function SolutionSelectorSection() {
                 {active.standardsRef.map((ref) => (
                   <span
                     key={ref}
-                    className="rounded-md border border-primary/30 bg-primary-container/55 px-2 py-0.5 font-mono text-[11px] font-medium text-on-primary-container"
+                    className="rounded-md border border-primary/30 bg-primary-container/55 px-2 py-0.5 font-sans tabular-nums text-[11px] font-medium text-on-primary-container"
                   >
                     {ref}
                   </span>

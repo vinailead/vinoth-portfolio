@@ -18,7 +18,7 @@ export function ProjectCard({ project }: { project: Project }) {
             <Icon name={project.icon} size={24} className="text-foreground" />
           </span>
           {project.pattern && (
-            <span className={`font-mono text-xs font-medium ${style.bandText}`}>
+            <span className={`font-sans tabular-nums text-xs font-medium ${style.bandText}`}>
               {project.pattern}
             </span>
           )}
@@ -34,7 +34,7 @@ export function ProjectCard({ project }: { project: Project }) {
 
           {project.businessProblem && (
             <p className="rounded-lg border border-border/70 bg-background/70 px-3 py-2 text-xs leading-relaxed text-muted-foreground">
-              <span className="font-mono font-medium text-foreground">
+              <span className="font-sans tabular-nums font-medium text-foreground">
                 Problem:{" "}
               </span>
               {project.businessProblem}
@@ -48,7 +48,7 @@ export function ProjectCard({ project }: { project: Project }) {
           {project.tech.length > 0 && (
             <div className="flex flex-wrap gap-1.5 pt-1">
               {project.tech.map((tag) => (
-                <Badge key={tag} variant="secondary" className="font-mono text-[11px] font-normal">
+                <Badge key={tag} variant="secondary" className="font-sans tabular-nums text-[11px] font-normal">
                   {tag}
                 </Badge>
               ))}

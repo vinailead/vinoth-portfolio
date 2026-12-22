@@ -1,16 +1,21 @@
 import type { Metadata } from "next";
-import { DM_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Geist_Mono, Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const dmSans = DM_Sans({
+// Render.com uses PPNeueMontreal across headings, body, and UI.
+// Schibsted Grotesk is the closest free Google Font fallback when PPNeueMontreal
+// is not installed locally. Geist Mono replaces IBM Plex / Roboto Mono strictly
+// for <code>/<pre> blocks and raw trace output.
+const schibstedGrotesk = Schibsted_Grotesk({
   subsets: ["latin"],
-  variable: "--font-dm-sans",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-schibsted-grotesk",
 });
 
-const plexMono = IBM_Plex_Mono({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-plex-mono",
+  weight: ["400", "500", "600"],
+  variable: "--font-geist-mono",
 });
 
 export const metadata: Metadata = {
@@ -32,7 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${dmSans.variable} ${plexMono.variable}`}
+      className={`${schibstedGrotesk.variable} ${geistMono.variable}`}
     >
       <head>
         <link

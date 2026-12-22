@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "tsx scripts/generate-theme.ts && next dev",
     "build": "tsx scripts/generate-theme.ts && next build",
+    "theme:render": "tsx scripts/generate-theme.ts --theme=render",
+    "theme:mono": "tsx scripts/generate-theme.ts --theme=mono",
     "start": "next start",
     "lint": "eslint .",
     "test": "vitest run",

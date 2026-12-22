@@ -74,7 +74,7 @@ export function IndustryStandardsSection() {
                     <Icon name={iconName} size={18} />
                   </span>
                   <span
-                    className={`font-mono text-[10px] font-semibold tracking-wider uppercase ${
+                    className={`font-sans tabular-nums text-[10px] font-semibold tracking-wider uppercase ${
                       isSelected
                         ? "text-primary-foreground/80"
                         : "text-muted-foreground"
@@ -88,7 +88,7 @@ export function IndustryStandardsSection() {
                     {standard.provider}
                   </span>
                   <span
-                    className={`mt-0.5 block font-mono text-[11px] leading-snug ${
+                    className={`mt-0.5 block font-sans tabular-nums text-[11px] leading-snug ${
                       isSelected
                         ? "text-primary-foreground/85"
                         : "text-muted-foreground"
@@ -114,14 +114,14 @@ export function IndustryStandardsSection() {
         >
           <div className="plum-banner-dots flex flex-wrap items-center justify-between gap-4 border-b border-border/80 bg-primary-container/30 px-6 py-5 sm:px-8">
             <div>
-              <p className="font-mono text-xs font-semibold tracking-wider text-primary uppercase">
+              <p className="font-sans tabular-nums text-xs font-semibold tracking-wider text-primary uppercase">
                 {active.provider} · Reusable Engineering Pillar
               </p>
               <h3 className="mt-1 font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl">
                 {active.framework}
               </h3>
             </div>
-            <span className="rounded-full border border-primary/30 bg-card px-3 py-1 font-mono text-xs font-medium text-foreground">
+            <span className="rounded-full border border-primary/30 bg-card px-3 py-1 font-sans tabular-nums text-xs font-medium text-foreground">
               {PILLAR_FOCUS[active.id]}
             </span>
           </div>
@@ -138,7 +138,7 @@ export function IndustryStandardsSection() {
                     key={principle}
                     className="flex items-start gap-3 rounded-xl border border-border/80 bg-surface-variant/35 p-3.5 text-sm leading-relaxed text-foreground"
                   >
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-primary-container font-mono text-xs font-bold text-on-primary-container">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-primary-container font-sans tabular-nums text-xs font-bold text-on-primary-container">
                       0{i + 1}
                     </span>
                     <span>{principle}</span>
@@ -155,7 +155,7 @@ export function IndustryStandardsSection() {
                     size={18}
                     className="text-on-primary-container"
                   />
-                  <p className="font-mono text-[11px] font-bold tracking-wider text-on-primary-container uppercase">
+                  <p className="font-sans tabular-nums text-[11px] font-bold tracking-wider text-on-primary-container uppercase">
                     How I apply this on client work
                   </p>
                 </div>
@@ -163,7 +163,7 @@ export function IndustryStandardsSection() {
                   {active.inPractice}
                 </p>
               </div>
-              <div className="border-t border-primary/20 pt-3 font-mono text-[11px] text-on-primary-container/85">
+              <div className="border-t border-primary/20 pt-3 font-sans tabular-nums text-[11px] text-on-primary-container/85">
                 Vendor-neutral · Audited per engagement
               </div>
             </div>
@@ -174,7 +174,7 @@ export function IndustryStandardsSection() {
         <div className="plum-card mt-10 rounded-2xl border border-border px-6 py-5 sm:px-8">
           <div className="mb-2 flex items-center gap-2">
             <Icon name="help" size={18} className="text-primary" />
-            <h3 className="font-mono text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+            <h3 className="font-sans tabular-nums text-xs font-semibold tracking-wider text-muted-foreground uppercase">
               Questions clients ask before we start
             </h3>
           </div>

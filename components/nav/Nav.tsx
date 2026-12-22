@@ -14,7 +14,7 @@ export function Nav({ activeId }: { activeId: string }) {
           href="#hero"
           className="group flex shrink-0 items-center gap-2.5 text-sm font-medium text-foreground"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-md border border-primary/40 bg-primary/15 font-mono text-xs font-semibold text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+          <span className="flex h-7 w-7 items-center justify-center rounded-md border border-primary/40 bg-primary/15 font-sans tabular-nums text-xs font-semibold text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
             VN
           </span>
           <span className="hidden font-display font-semibold tracking-tight sm:inline">
@@ -30,18 +30,24 @@ export function Nav({ activeId }: { activeId: string }) {
                 <a
                   href={`#${item.id}`}
                   aria-current={isActive ? "page" : undefined}
-                  className={`relative block rounded-full border px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors sm:text-sm ${
+                  className={`relative flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors sm:text-sm ${
                     isActive
                       ? "border-transparent text-foreground"
                       : "border-transparent text-muted-foreground hover:border-border hover:bg-card hover:text-foreground"
                   }`}
                 >
+                  {item.id === "benchmarks" && (
+                    <span
+                      aria-hidden="true"
+                      className="render-live-dot h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
+                    />
+                  )}
                   {item.label}
                   {isActive && (
                     <motion.span
                       layoutId="nav-active"
                       className="absolute inset-0 -z-10 rounded-full border border-primary/45 bg-primary/15"
-                      transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
                     />
                   )}
                 </a>

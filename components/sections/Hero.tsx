@@ -53,12 +53,6 @@ const BLUEPRINT_STAGES: BlueprintStage[] = [
   },
 ];
 
-const PROOF_METRICS = [
-  { value: "$27M/yr", label: "Care savings delivered at Verizon" },
-  { value: "40", label: "Agentic use cases prioritized ($400M)" },
-  { value: "6", label: "AI systems built in 2026" },
-];
-
 export function Hero() {
   const [activeStageIndex, setActiveStageIndex] = useState(0);
   const activeStage = BLUEPRINT_STAGES[activeStageIndex];
@@ -73,15 +67,15 @@ export function Hero() {
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col gap-6 lg:col-span-6"
         >
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-card/90 px-3 py-1 font-mono text-xs font-medium text-foreground shadow-xs">
-              <span aria-hidden className="h-2 w-2 rounded-full bg-primary" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-card/90 px-3 py-1 font-sans tabular-nums text-xs font-medium text-foreground shadow-xs">
+              <span aria-hidden className="render-live-dot h-2 w-2 rounded-full bg-primary" />
               AI Consultant · Architect · Builder
             </span>
-            <span className="font-mono text-xs text-muted-foreground">
+            <span className="font-sans tabular-nums text-xs text-muted-foreground">
               Chennai, India · Global Remote
             </span>
           </div>
@@ -93,11 +87,10 @@ export function Hero() {
 
           <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             Most AI pilots stall because teams pick a model before auditing the
-            workflow. After 13 years leading enterprise analytics and AI —
-            including a $400M agentic roadmap and $27M in annual savings at
-            Verizon — I work directly with clients to assess operational
+            workflow. I work directly with clients to assess operational
             workflows, apply reusable frontier LLM and open-source engineering
-            frameworks, and ship production systems.
+            frameworks, and ship production systems backed by over a decade of
+            enterprise AI delivery.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -115,26 +108,13 @@ export function Hero() {
               <span aria-hidden>→</span>
             </a>
           </div>
-
-          <dl className="mt-2 grid grid-cols-3 gap-4 border-t border-border/80 pt-6">
-            {PROOF_METRICS.map((item) => (
-              <div key={item.label} className="flex flex-col gap-1">
-                <dt className="font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-                  {item.value}
-                </dt>
-                <dd className="text-xs leading-snug text-muted-foreground">
-                  {item.label}
-                </dd>
-              </div>
-            ))}
-          </dl>
         </motion.div>
 
         {/* Right rich multi-layer AI architecture schematic */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.08, ease: "easeOut" }}
+          transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-6"
         >
           <div className="plum-card relative overflow-hidden rounded-2xl border border-primary/25">
@@ -144,13 +124,10 @@ export function Hero() {
                 <span className="flex h-6 w-6 items-center justify-center rounded-md bg-primary text-primary-foreground">
                   <Icon name="hub" size={14} />
                 </span>
-                <span className="font-mono text-[11px] font-semibold tracking-wider text-foreground uppercase">
+                <span className="font-sans tabular-nums text-[11px] font-semibold tracking-wider text-foreground uppercase">
                   AI Delivery Architecture
                 </span>
               </div>
-              <span className="rounded-full border border-primary/25 bg-card px-2.5 py-0.5 font-mono text-[10px] font-medium text-foreground">
-                CLICK ANY STAGE
-              </span>
             </div>
 
             {/* Standard 4-Stage Architecture Diagram (static, no use-case examples) */}
@@ -211,7 +188,7 @@ export function Hero() {
                   fill="var(--color-on-primary-container)"
                   fontSize="8.5"
                   fontWeight="700"
-                  fontFamily="var(--font-mono)"
+                  fontFamily="var(--font-sans)"
                   letterSpacing="0.8"
                 >
                   GOVERNANCE &amp; HITL EVAL BUS
@@ -222,7 +199,7 @@ export function Hero() {
                   textAnchor="middle"
                   fill="var(--color-on-primary-container)"
                   fontSize="8"
-                  fontFamily="var(--font-mono)"
+                  fontFamily="var(--font-sans)"
                   opacity="0.9"
                 >
                   Composable Workflows · Automated Evals · Grounding · HITL Governance
@@ -303,7 +280,7 @@ export function Hero() {
                         }
                         fontSize="12"
                         fontWeight="700"
-                        fontFamily="var(--font-mono)"
+                        fontFamily="var(--font-sans)"
                       >
                         {stage.step}
                       </text>
@@ -342,7 +319,7 @@ export function Hero() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setActiveStageIndex(idx)}
-                      className={`rounded-lg border px-2 py-1.5 text-center font-mono text-[11px] font-medium transition-colors ${
+                      className={`rounded-lg border px-2 py-1.5 text-center font-sans tabular-nums text-[11px] font-medium transition-colors ${
                         isActive
                           ? "border-primary bg-primary text-primary-foreground shadow-xs"
                           : "border-border bg-card text-foreground hover:border-primary/50 hover:bg-primary-container/40"
@@ -358,10 +335,10 @@ export function Hero() {
             {/* Active stage specification readout */}
             <div className="flex flex-col gap-3 p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-xs font-semibold text-primary">
+                <span className="font-sans tabular-nums text-xs font-semibold text-primary">
                   STAGE {activeStage.step} · {activeStage.label.toUpperCase()}
                 </span>
-                <span className="rounded-md border border-primary/25 bg-primary-container/60 px-2.5 py-0.5 font-mono text-[11px] font-medium text-on-primary-container">
+                <span className="rounded-md border border-primary/25 bg-primary-container/60 px-2.5 py-0.5 font-sans tabular-nums text-[11px] font-medium text-on-primary-container">
                   Output: {activeStage.artifact}
                 </span>
               </div>
@@ -371,7 +348,7 @@ export function Hero() {
               <p className="text-sm leading-relaxed text-muted-foreground">
                 {activeStage.detail}
               </p>
-              <div className="mt-1 flex items-center gap-2 rounded-lg border border-primary/20 bg-primary-container/35 px-3 py-2 font-mono text-xs font-medium text-foreground">
+              <div className="mt-1 flex items-center gap-2 rounded-lg border border-primary/20 bg-primary-container/35 px-3 py-2 font-sans tabular-nums text-xs font-medium text-foreground">
                 <Icon name="verified" size={16} className="shrink-0 text-primary" />
                 <span>{activeStage.metric}</span>
               </div>
