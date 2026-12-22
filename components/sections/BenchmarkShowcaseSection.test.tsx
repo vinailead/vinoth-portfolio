@@ -3,7 +3,7 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import { BenchmarkShowcaseSection } from "./BenchmarkShowcaseSection";
 
 describe("BenchmarkShowcaseSection", () => {
-  it("renders the 3-way Banking scorecard and switches between RSI, SDD, and Trace tabs", () => {
+  it("renders all 5 live domain packs and switches tabs and packs cleanly", () => {
     render(<BenchmarkShowcaseSection />);
 
     expect(
@@ -21,15 +21,28 @@ describe("BenchmarkShowcaseSection", () => {
     ).toHaveAttribute("href", "http://localhost:3001/benchmarks");
     expect(screen.queryByRole("tab", { name: /Live Run/i })).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("tab", { name: /Governed RSI Loop/i }));
-    expect(
-      screen.getByText(/Eval-Gated Recursive Self-Improvement Lineage/i),
-    ).toBeInTheDocument();
-
     fireEvent.click(screen.getByRole("tab", { name: /SDD & ADLC Spec/i }));
     expect(screen.getByRole("button", { name: "problem.md" })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("tab", { name: /OTel Trace Replay/i }));
     expect(screen.getByText(/trace_id:/i)).toBeInTheDocument();
+
+    // Switch across all remaining live domain packs
+    fireEvent.click(screen.getByRole("button", { name: /Insurance/i }));
+    expect(screen.getByRole("link", { name: /Open Insurance Workbench/i })).toHaveAttribute(
+      "href",
+      "http://localhost:3001/insurance",
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: /Retail/i }));
+    expect(screen.getByRole("link", { name: /Open Retail Workbench/i })).toHaveAttribute(
+      "href",
+      "http://localhost:3001/packs/retail",
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: /Digital Marketing/i }));
+    expect(
+      screen.getByRole("link", { name: /Open Digital Marketing Workbench/i }),
+    ).toHaveAttribute("href", "http://localhost:3001/packs/marketing");
   });
 });

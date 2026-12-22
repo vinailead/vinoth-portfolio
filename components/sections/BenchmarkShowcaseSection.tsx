@@ -5,8 +5,35 @@ import { Icon } from "@/components/ui/icon";
 import { SectionHeading } from "@/components/SectionHeading";
 import type { BenchmarkReport } from "@/lib/benchmarks";
 import bankingReportData from "@/data/benchmarks/banking.json";
+import telecomReportData from "@/data/benchmarks/telecom.json";
+import insuranceReportData from "@/data/benchmarks/insurance.json";
+import retailReportData from "@/data/benchmarks/retail.json";
+import marketingReportData from "@/data/benchmarks/marketing.json";
+import domainPacksData from "@/data/benchmarks/domain_packs.json";
 
-const BANKING_REPORT = bankingReportData as unknown as BenchmarkReport;
+interface DomainPackManifestSummary {
+  pack_id: string;
+  problem_statement: string;
+  what_it_solves: string;
+  policy_summary: string;
+  root_cause_diagnosis?: string;
+  data_provenance?: string;
+  ui_route?: string | null;
+}
+
+const REPORTS: Record<string, BenchmarkReport> = {
+  banking: bankingReportData as unknown as BenchmarkReport,
+  telecom: telecomReportData as unknown as BenchmarkReport,
+  insurance: insuranceReportData as unknown as BenchmarkReport,
+  retail: retailReportData as unknown as BenchmarkReport,
+  marketing: marketingReportData as unknown as BenchmarkReport,
+};
+
+const MANIFEST_MAP = new Map<string, DomainPackManifestSummary>(
+  ((domainPacksData as unknown as { manifests: DomainPackManifestSummary[] }).manifests ?? []).map(
+    (m) => [m.pack_id, m],
+  ),
+);
 
 const TRACK_LABELS: Record<string, { name: string; badge: string }> = {
   open_weight: { name: "Track A: Open-Weight", badge: "Lowest Cost" },
@@ -15,12 +42,12 @@ const TRACK_LABELS: Record<string, { name: string; badge: string }> = {
 };
 
 const INDUSTRY_PACKS = [
-  { id: "banking", label: "Banking", wave: "Wave 1 · Live", active: true },
-  { id: "telecom", label: "Telecom", wave: "Wave 1 · Next", active: false },
-  { id: "insurance", label: "Insurance", wave: "Wave 1 · Planned", active: false },
-  { id: "retail", label: "Retail", wave: "Wave 2 · Planned", active: false },
-  { id: "marketing", label: "Digital Marketing", wave: "Wave 2 · Planned", active: false },
-];
+  { id: "banking", label: "Banking", wave: "Wave 1 · Live", route: "/disputes" },
+  { id: "telecom", label: "Telecom", wave: "Wave 1 · Live", route: "/telecom" },
+  { id: "insurance", label: "Insurance", wave: "Wave 1 · Live", route: "/insurance" },
+  { id: "retail", label: "Retail", wave: "Wave 2 · Live", route: "/packs/retail" },
+  { id: "marketing", label: "Digital Marketing", wave: "Wave 2 · Live", route: "/packs/marketing" },
+] as const;
 
 type TabId = "scorecard" | "rsi" | "sdd" | "traces";
 
@@ -35,12 +62,15 @@ const WORKBENCH_WEB_URL =
   process.env.NEXT_PUBLIC_SENTINEL_WEB_URL ?? "http://localhost:3001";
 
 export function BenchmarkShowcaseSection() {
+  const [activePackId, setActivePackId] = useState<string>("banking");
   const [activeTab, setActiveTab] = useState<TabId>("scorecard");
   const [activeSddFile, setActiveSddFile] = useState<string>("problem.md");
   const [activeTraceIdx, setActiveTraceIdx] = useState<number>(0);
   const uid = useId();
 
-  const report = BANKING_REPORT;
+  const report = REPORTS[activePackId] ?? REPORTS.banking;
+  const manifest = MANIFEST_MAP.get(activePackId);
+  const activePackMeta = INDUSTRY_PACKS.find((pk) => pk.id === activePackId) ?? INDUSTRY_PACKS[0];
   const sddFiles = Object.keys(report.sdd_artifacts ?? {});
   const selectedSddKey = sddFiles.includes(activeSddFile)
     ? activeSddFile
@@ -76,27 +106,36 @@ export function BenchmarkShowcaseSection() {
           </p>
         </div>
 
-        {/* Industry Domain Pack Strip */}
-        <div className="mb-6 flex flex-wrap items-center gap-2">
-          {INDUSTRY_PACKS.map((pack) => (
-            <div
-              key={pack.id}
-              className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium ${
-                pack.active
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border bg-card text-muted-foreground"
-              }`}
-            >
-              <span>{pack.label}</span>
-              <span
-                className={`font-mono text-[10px] ${
-                  pack.active ? "text-primary-foreground/80" : "text-muted-foreground/70"
+        {/* Industry Domain Pack Strip (Interactive across all 5 live packs) */}
+        <div className="mb-6 flex flex-wrap items-center gap-2" role="group" aria-label="Select industry domain pack">
+          {INDUSTRY_PACKS.map((pack) => {
+            const isSelected = pack.id === activePackId;
+            return (
+              <button
+                key={pack.id}
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => {
+                  setActivePackId(pack.id);
+                  setActiveTraceIdx(0);
+                }}
+                className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                  isSelected
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border bg-card text-muted-foreground hover:border-primary/50 hover:text-foreground"
                 }`}
               >
-                {pack.wave}
-              </span>
-            </div>
-          ))}
+                <span>{pack.label}</span>
+                <span
+                  className={`font-mono text-[10px] ${
+                    isSelected ? "text-primary-foreground/80" : "text-muted-foreground/70"
+                  }`}
+                >
+                  {pack.wave}
+                </span>
+              </button>
+            );
+          })}
         </div>
 
         {/* Active Pack Executive Summary Banner */}
@@ -105,14 +144,14 @@ export function BenchmarkShowcaseSection() {
             <div>
               <div className="mb-1 flex flex-wrap items-center gap-2">
                 <span className="rounded-full bg-primary/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-primary uppercase">
-                  {report.industry} · Pack 1
+                  {report.industry} · {manifest?.data_provenance ?? "live"}
                 </span>
                 <span className="rounded-full border border-border bg-background px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground uppercase">
                   Mode: {report.execution_mode}
                 </span>
                 <span className="font-mono text-[11px] text-muted-foreground">
                   {report.dataset_summary.total_cases} cases (
-                  {report.dataset_summary.public_baseline_cases} CFPB +{" "}
+                  {report.dataset_summary.public_baseline_cases} public +{" "}
                   {report.dataset_summary.chaos_adversarial_cases} Chaos)
                 </span>
               </div>
@@ -122,14 +161,28 @@ export function BenchmarkShowcaseSection() {
               <p className="mt-1.5 text-sm text-muted-foreground">
                 {report.recommendation.headline}
               </p>
+              {manifest ? (
+                <div className="mt-3 grid max-w-3xl gap-2 text-xs text-muted-foreground sm:grid-cols-2">
+                  <div>
+                    <strong className="text-foreground">Problem:</strong> {manifest.problem_statement}
+                  </div>
+                  <div>
+                    <strong className="text-foreground">Policy:</strong> {manifest.policy_summary}
+                  </div>
+                </div>
+              ) : null}
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 <a
-                  href={`${WORKBENCH_WEB_URL}/disputes`}
+                  href={`${WORKBENCH_WEB_URL}${activePackMeta.route}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-lg border border-primary/40 bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary transition-colors hover:bg-primary/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
-                  <span>Open Dispute Workbench (Live SSE &amp; HITL)</span>
+                  <span>
+                    {activePackId === "banking"
+                      ? "Open Dispute Workbench (Live SSE & HITL)"
+                      : `Open ${activePackMeta.label} Workbench`}
+                  </span>
                   <Icon name="arrow_outward" className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
                 <a
